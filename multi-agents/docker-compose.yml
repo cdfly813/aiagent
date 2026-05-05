@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  multi-agents:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - FRAMEWORK_NAME=AI Multi-Agents Framework
+      - DEBUG=false
+      - MCP_ENABLED=true
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./knowledge:/app/knowledge
+      - ./contracts:/app/contracts
+      - ./helm_templates:/app/helm_templates
+      - ./testcase_templates:/app/testcase_templates
+    restart: unless-stopped
+
+  # Optional: Add a database for persistent storage
+  # redis:
+  #   image: redis:7-alpine
+  #   ports:
+  #     - "6379:6379"
+  #   restart: unless-stopped
+
+networks:
+  default:
+    name: multi-agents-network

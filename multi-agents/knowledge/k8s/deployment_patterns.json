@@ -1,0 +1,83 @@
+{
+  "deployment_patterns": {
+    "web_application": {
+      "description": "Standard web application deployment pattern",
+      "replicas": 3,
+      "strategy": {
+        "type": "RollingUpdate",
+        "rollingUpdate": {
+          "maxUnavailable": 1,
+          "maxSurge": 1
+        }
+      },
+      "resources": {
+        "requests": {
+          "cpu": "100m",
+          "memory": "128Mi"
+        },
+        "limits": {
+          "cpu": "500m",
+          "memory": "512Mi"
+        }
+      },
+      "probes": {
+        "liveness": {
+          "path": "/health",
+          "port": 8080,
+          "initialDelaySeconds": 30,
+          "periodSeconds": 10
+        },
+        "readiness": {
+          "path": "/ready",
+          "port": 8080,
+          "initialDelaySeconds": 5,
+          "periodSeconds": 5
+        }
+      }
+    },
+    "microservice": {
+      "description": "Lightweight microservice deployment pattern",
+      "replicas": 2,
+      "strategy": {
+        "type": "RollingUpdate",
+        "rollingUpdate": {
+          "maxUnavailable": 0,
+          "maxSurge": 2
+        }
+      },
+      "resources": {
+        "requests": {
+          "cpu": "50m",
+          "memory": "64Mi"
+        },
+        "limits": {
+          "cpu": "200m",
+          "memory": "256Mi"
+        }
+      },
+      "probes": {
+        "liveness": {
+          "path": "/health",
+          "port": 8080,
+          "initialDelaySeconds": 15,
+          "periodSeconds": 20
+        }
+      }
+    },
+    "batch_job": {
+      "description": "Batch processing job pattern",
+      "restartPolicy": "OnFailure",
+      "backoffLimit": 3,
+      "resources": {
+        "requests": {
+          "cpu": "200m",
+          "memory": "256Mi"
+        },
+        "limits": {
+          "cpu": "1000m",
+          "memory": "1Gi"
+        }
+      }
+    }
+  }
+}
